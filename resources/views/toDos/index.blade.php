@@ -2,6 +2,34 @@
     <div class="container mx-auto p-4">
         <div class="bg-white shadow rounded-lg p-6">
             <h1 class="text-2xl font-bold mb-4">Tareas</h1>
+
+            <!-- Formulario de Búsqueda -->
+            <form action="{{ route('toDos.index') }}" method="GET" class="mb-6">
+                <div class="mb-4">
+                    <label for="description" class="block text-sm font-medium text-gray-700">Descripción:</label>
+                    <input type="text" name="description" placeholder="Buscar por descripción" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                </div>
+                <div class="mb-4">
+                    <label for="category_id" class="block text-sm font-medium text-gray-700">Categoría:</label>
+                    <select name="category_id" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <option value="">Todas</option>
+                        @foreach($categories as $category)
+                        <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label for="completed" class="block text-sm font-medium text-gray-700">Estado:</label>
+                    <select name="completed" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                        <option value="">Todas</option>
+                        <option value="1">Completadas</option>
+                        <option value="0">No Completadas</option>
+                    </select>
+                </div>
+                <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">Buscar</button>
+            </form>
+
+            <!-- Formulario de Nueva Tarea -->
             <form action="{{ route('toDos.store') }}" method="POST" class="flex items-center mb-4">
                 @csrf
                 <input type="text" name="description" placeholder="Nueva tarea" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400" required>
