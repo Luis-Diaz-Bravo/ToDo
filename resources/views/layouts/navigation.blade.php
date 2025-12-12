@@ -18,6 +18,9 @@
                     <x-nav-link :href="route('toDos.index')" :active="request()->routeIs('toDos.index')">
                         Pendientes
                     </x-nav-link>
+                    <x-nav-link :href="route('categories.index')" :active="request()->routeIs('categories.index')">
+                        Categorías
+                    </x-nav-link>
                 </div>
             </div>
 
