@@ -30,6 +30,8 @@ class ToDoController extends Controller
             $query->where('completed', $request->input('completed'));
         }
 
+        $query->where('user_id', \Auth::id());
+
         $toDos = $query->get();
 
         $categories = Category::all();
